@@ -345,6 +345,80 @@
       ]
     },
     {
+      "id": "arches",
+      "title": "Arches Utah USA",
+      "description": "A well known landscape in high saturation.",
+      "photos": [
+        {
+          "id": "arches-1",
+          "url": "images/web/arches/Arches Judges.jpg",
+          "mobileUrl": "images/mobile/arches/Arches Judges.jpg",
+          "thumb": "images/thumbs/arches/Arches Judges.jpg",
+          "width": 2560,
+          "height": 1374,
+          "date": "2025-10-03T07:31:35.000Z",
+          "camera": "OLYMPUS CORPORATION E-M10MarkIV",
+          "lens": "OLYMPUS M.12-40mm F2.8",
+          "focalLength": "16mm",
+          "aperture": "f/10.0",
+          "iso": "ISO 200",
+          "shutterSpeed": "1/125s"
+        }
+      ]
+    },
+    {
+      "id": "antelope",
+      "title": "Antelope Canyon Utah USA",
+      "description": "You don't have to distort or enhance these forms to look unreal.",
+      "photos": [
+        {
+          "id": "antelope-1",
+          "url": "images/web/antelope/Antelope Canyon 2 vignette.jpg",
+          "mobileUrl": "images/mobile/antelope/Antelope Canyon 2 vignette.jpg",
+          "thumb": "images/thumbs/antelope/Antelope Canyon 2 vignette.jpg",
+          "width": 2560,
+          "height": 1971,
+          "date": "2025-10-06T15:17:42.000Z",
+          "camera": "OLYMPUS CORPORATION E-M10MarkIV",
+          "lens": "OLYMPUS M.12-40mm F2.8",
+          "focalLength": "12mm",
+          "aperture": "f/3.2",
+          "iso": "ISO 200",
+          "shutterSpeed": "1/160s"
+        },
+        {
+          "id": "antelope-2",
+          "url": "images/web/antelope/Antelope Fish vignette.jpg",
+          "mobileUrl": "images/mobile/antelope/Antelope Fish vignette.jpg",
+          "thumb": "images/thumbs/antelope/Antelope Fish vignette.jpg",
+          "width": 2560,
+          "height": 2242,
+          "date": "2025-10-06T15:05:46.000Z",
+          "camera": "OLYMPUS CORPORATION E-M10MarkIV",
+          "lens": "OLYMPUS M.12-40mm F2.8",
+          "focalLength": "40mm",
+          "aperture": "f/6.3",
+          "iso": "ISO 200",
+          "shutterSpeed": "1/8s"
+        },
+        {
+          "id": "antelope-3",
+          "url": "images/web/antelope/Antelope Lion vignette.jpg",
+          "mobileUrl": "images/mobile/antelope/Antelope Lion vignette.jpg",
+          "thumb": "images/thumbs/antelope/Antelope Lion vignette.jpg",
+          "width": 1886,
+          "height": 2560,
+          "date": "2025-10-06T15:11:44.000Z",
+          "camera": "OLYMPUS CORPORATION E-M10MarkIV",
+          "lens": "OLYMPUS M.12-40mm F2.8",
+          "focalLength": "15mm",
+          "aperture": "f/4.5",
+          "iso": "ISO 200",
+          "shutterSpeed": "1/80s"
+        }
+      ]
+    },
+    {
       "id": "florence-pisa-italy",
       "title": "Florence Pisa Italy",
       "description": "A few colour-bended impressions of the Renaissance in Florence and Pisa.",
@@ -378,6 +452,28 @@
           "aperture": "f/4.5",
           "iso": "ISO 200",
           "shutterSpeed": "1/500s"
+        }
+      ]
+    },
+    {
+      "id": "england",
+      "title": "Beautiful England",
+      "description": "Our landscapes are beautiful too but a bit of beautification never harms.",
+      "photos": [
+        {
+          "id": "england-1",
+          "url": "images/web/england/Pulteney bridge Bath.jpg",
+          "mobileUrl": "images/mobile/england/Pulteney bridge Bath.jpg",
+          "thumb": "images/thumbs/england/Pulteney bridge Bath.jpg",
+          "width": 2560,
+          "height": 1889,
+          "date": "2026-10-02T11:28:36.270Z",
+          "camera": "OLYMPUS CORPORATION E-M10MarkIV",
+          "lens": "OLYMPUS M.12-40mm F2.8",
+          "focalLength": "17mm",
+          "aperture": "f/7.1",
+          "iso": "ISO 100",
+          "shutterSpeed": "5s"
         }
       ]
     },

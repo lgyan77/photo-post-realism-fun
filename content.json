@@ -27,10 +27,28 @@
       "folder": "escalante"
     },
     {
+      "id": "arches",
+      "title": "Arches Utah USA",
+      "description": "A well known landscape in high saturation.",
+      "folder": "arches"
+    },
+    {
+      "id": "antelope",
+      "title": "Antelope Canyon Utah USA",
+      "description": "You don't have to distort or enhance these forms to look unreal.",
+      "folder": "antelope"
+    },
+    {
       "id": "florence-pisa-italy",
       "title": "Florence Pisa Italy",
       "description": "A few colour-bended impressions of the Renaissance in Florence and Pisa.",
       "folder": "florence-pisa"
+    },
+    {
+      "id": "england",
+      "title": "Beautiful England",
+      "description": "Our landscapes are beautiful too but a bit of beautification never harms.",
+      "folder": "england"
     },
     {
       "id": "st-anton-tyrol-austria",
