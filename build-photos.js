@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const sharp = require('sharp');
 const exifParser = require('exif-parser');
 
@@ -7,13 +8,17 @@ const exifParser = require('exif-parser');
 const CONFIG = {
   contentFile: './content.json',
   outputFile: './data/photos.json',
+  cacheFile: './.build-cache.json', // Local incremental-build cache (gitignored, like originals)
   originalsDir: './images/originals',
   webDir: './images/web',           // Web versions for lightbox (desktop)
   mobileDir: './images/mobile',     // Mobile versions for lightbox (phones/tablets)
   thumbsDir: './images/thumbs',
   thumbWidth: 400,                  // Width for thumbnails (grid)
+  thumbQuality: 85,
   mobileMaxDimension: 1280,         // Max dimension for mobile lightbox
+  mobileQuality: 85,
   webMaxDimension: 2560,            // Max dimension for web versions (lightbox)
+  webQuality: 90,                   // Higher quality for viewing
   imageExtensions: ['.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif'],
 
   // About page: before/after example (thumbnails only)
@@ -141,8 +146,66 @@ function getPhotoDate(exif, fileStats) {
   }
 }
 
-// Process a single image
-async function processImage(imagePath, section, index) {
+function sha256(buffer) {
+  return crypto.createHash('sha256').update(buffer).digest('hex');
+}
+
+// Fingerprint of every setting that affects generated files; a change invalidates the cache.
+function getOutputSettingsHash() {
+  const { thumbWidth, thumbQuality, mobileMaxDimension, mobileQuality, webMaxDimension, webQuality } = CONFIG;
+  return sha256(JSON.stringify({
+    thumbWidth, thumbQuality, mobileMaxDimension, mobileQuality, webMaxDimension, webQuality,
+    sharp: sharp.versions && sharp.versions.vips
+  }));
+}
+
+function getOutputPaths(folder, filename) {
+  return {
+    thumb: path.join(CONFIG.thumbsDir, folder, filename),
+    mobile: path.join(CONFIG.mobileDir, folder, filename),
+    web: path.join(CONFIG.webDir, folder, filename)
+  };
+}
+
+function loadBuildCache(settingsHash, fullRebuild) {
+  const empty = { settingsHash, photos: {} };
+  if (fullRebuild) {
+    console.log('🔁 Full rebuild requested (--full)\n');
+    return empty;
+  }
+  try {
+    const cache = JSON.parse(fs.readFileSync(CONFIG.cacheFile, 'utf8'));
+    if (cache.settingsHash !== settingsHash || !cache.photos) {
+      console.log('🔁 Image settings changed since last build - rebuilding all photos\n');
+      return empty;
+    }
+    return cache;
+  } catch {
+    console.log('ℹ️  No build cache found - processing all photos\n');
+    return empty;
+  }
+}
+
+function saveBuildCache(cache) {
+  const tmpPath = `${CONFIG.cacheFile}.tmp`;
+  fs.writeFileSync(tmpPath, JSON.stringify(cache, null, 2));
+  fs.renameSync(tmpPath, CONFIG.cacheFile);
+}
+
+// Returns the cache entry (possibly with refreshed size/mtime) if the original is unchanged
+// and all generated files still exist; otherwise null.
+function getUnchangedCacheEntry(cached, imagePath, fileStats, outputPaths) {
+  if (!cached || !cached.photo) return null;
+  if (!Object.values(outputPaths).every(p => fs.existsSync(p))) return null;
+  if (cached.size === fileStats.size && cached.mtimeMs === fileStats.mtimeMs) return cached;
+  // Timestamp changed (e.g. copied or touched): compare content before reprocessing
+  if (cached.size !== fileStats.size) return null;
+  if (sha256(fs.readFileSync(imagePath)) !== cached.hash) return null;
+  return { ...cached, mtimeMs: fileStats.mtimeMs };
+}
+
+// Process a single image; returns photo data (without id) and the original's content hash
+async function processImage(imagePath, section) {
   const filename = path.basename(imagePath);
   const fileStats = fs.statSync(imagePath);
   
@@ -154,61 +217,47 @@ async function processImage(imagePath, section, index) {
   // Extract EXIF
   const exif = extractExif(buffer);
   
-  // Get image metadata using sharp
-  const image = sharp(buffer);
-  const metadata = await image.metadata();
+  const outputPaths = getOutputPaths(section.folder, filename);
+  Object.values(outputPaths).forEach(p => ensureDir(path.dirname(p)));
   
   // Generate thumbnail
-  const thumbDir = path.join(CONFIG.thumbsDir, section.folder);
-  ensureDir(thumbDir);
-  const thumbPath = path.join(thumbDir, filename);
-  
   await sharp(buffer)
     .resize(CONFIG.thumbWidth, null, {
       fit: 'inside',
       withoutEnlargement: true
     })
-    .jpeg({ quality: 85 })
-    .toFile(thumbPath);
+    .jpeg({ quality: CONFIG.thumbQuality })
+    .toFile(outputPaths.thumb);
   
   console.log(`  ✓ Thumbnail created`);
   
   // Generate mobile version (for lightbox on phones/tablets)
-  const mobileDir = path.join(CONFIG.mobileDir, section.folder);
-  ensureDir(mobileDir);
-  const mobilePath = path.join(mobileDir, filename);
-  
   await sharp(buffer)
     .resize(CONFIG.mobileMaxDimension, CONFIG.mobileMaxDimension, {
       fit: 'inside',
       withoutEnlargement: true
     })
-    .jpeg({ quality: 85, mozjpeg: true })
-    .toFile(mobilePath);
+    .jpeg({ quality: CONFIG.mobileQuality, mozjpeg: true })
+    .toFile(outputPaths.mobile);
   
   console.log(`  ✓ Mobile version created`);
   
   // Generate web version (for lightbox display on desktop)
-  const webDir = path.join(CONFIG.webDir, section.folder);
-  ensureDir(webDir);
-  const webPath = path.join(webDir, filename);
-  
   await sharp(buffer)
     .resize(CONFIG.webMaxDimension, CONFIG.webMaxDimension, {
       fit: 'inside',
       withoutEnlargement: true
     })
-    .jpeg({ quality: 90, mozjpeg: true }) // Higher quality for viewing
-    .toFile(webPath);
+    .jpeg({ quality: CONFIG.webQuality, mozjpeg: true })
+    .toFile(outputPaths.web);
   
   console.log(`  ✓ Web version created`);
   
   // Get web version dimensions (these are what users will see on desktop)
-  const webMetadata = await sharp(webPath).metadata();
+  const webMetadata = await sharp(outputPaths.web).metadata();
   
   // Build photo data object - only include fields that exist
   const photoData = {
-    id: `${section.id}-${index + 1}`,
     url: `images/web/${section.folder}/${filename}`,
     mobileUrl: `images/mobile/${section.folder}/${filename}`,
     thumb: `images/thumbs/${section.folder}/${filename}`,
@@ -238,7 +287,7 @@ async function processImage(imagePath, section, index) {
   
   console.log(`  ✓ Metadata extracted`);
   
-  return photoData;
+  return { photo: photoData, hash: sha256(buffer) };
 }
 
 function listImageFiles(dirPath) {
@@ -335,8 +384,10 @@ async function buildAboutComparison() {
   console.log(`✓ Generated: ${CONFIG.aboutDataFile}`);
 }
 
-// Process all images in a section folder
-async function processSection(section) {
+// Process all images in a section folder.
+// `ctx` carries the previous cache, the cache being built, the set of expected output
+// paths (relative "folder/file"), and counters.
+async function processSection(section, ctx) {
   const sectionDir = path.join(CONFIG.originalsDir, section.folder);
   
   if (!fs.existsSync(sectionDir)) {
@@ -365,15 +416,30 @@ async function processSection(section) {
   
   console.log(`\n📁 Processing section: ${section.title} (${files.length} images)`);
   
-  // Process each image
+  // Process each image, reusing previous output when the original is unchanged
   const photos = [];
   for (let i = 0; i < files.length; i++) {
-    const imagePath = path.join(sectionDir, files[i]);
+    const filename = files[i];
+    const imagePath = path.join(sectionDir, filename);
+    const relPath = `${section.folder}/${filename}`;
+    // Keep outputs of failed images too, so a transient error never deletes published files
+    ctx.expectedOutputs.add(relPath);
     try {
-      const photoData = await processImage(imagePath, section, i);
-      photos.push(photoData);
+      const fileStats = fs.statSync(imagePath);
+      let entry = getUnchangedCacheEntry(
+        ctx.previousCache.photos[relPath], imagePath, fileStats, getOutputPaths(section.folder, filename)
+      );
+      if (entry) {
+        ctx.skipped++;
+      } else {
+        const { photo, hash } = await processImage(imagePath, section);
+        entry = { size: fileStats.size, mtimeMs: fileStats.mtimeMs, hash, photo };
+        ctx.processed++;
+      }
+      ctx.nextCache.photos[relPath] = entry;
+      photos.push({ id: `${section.id}-${i + 1}`, ...entry.photo });
     } catch (error) {
-      console.error(`  ✗ Error processing ${files[i]}:`, error.message);
+      console.error(`  ✗ Error processing ${filename}:`, error.message);
     }
   }
   
@@ -385,8 +451,46 @@ async function processSection(section) {
   };
 }
 
+function listFilesRecursive(dirPath) {
+  if (!fs.existsSync(dirPath)) return [];
+  return fs.readdirSync(dirPath, { withFileTypes: true }).flatMap(entry => {
+    const fullPath = path.join(dirPath, entry.name);
+    return entry.isDirectory() ? listFilesRecursive(fullPath) : [fullPath];
+  });
+}
+
+function removeEmptyDirs(dirPath, isRoot = true) {
+  if (!fs.existsSync(dirPath)) return;
+  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+    if (entry.isDirectory()) removeEmptyDirs(path.join(dirPath, entry.name), false);
+  }
+  if (!isRoot && fs.readdirSync(dirPath).length === 0) fs.rmdirSync(dirPath);
+}
+
+// Delete generated images whose original was removed or renamed.
+// Only touches the generated folders; never the originals.
+// Outputs of sections whose originals folder is missing are kept (originals may be offline).
+function removeStaleOutputs(expectedOutputs, protectedFolders) {
+  let removed = 0;
+  for (const outDir of [CONFIG.thumbsDir, CONFIG.mobileDir, CONFIG.webDir]) {
+    for (const fullPath of listFilesRecursive(outDir)) {
+      if (!CONFIG.imageExtensions.includes(path.extname(fullPath).toLowerCase())) continue;
+      const relPath = path.relative(outDir, fullPath).split(path.sep).join('/');
+      if (expectedOutputs.has(relPath)) continue;
+      if (protectedFolders.some(folder => relPath.startsWith(`${folder}/`))) continue;
+      fs.unlinkSync(fullPath);
+      console.log(`  🗑  Removed: ${path.join(outDir, relPath)}`);
+      removed++;
+    }
+    removeEmptyDirs(outDir);
+  }
+  return removed;
+}
+
 // Main build function
 async function build() {
+  const fullRebuild = process.argv.includes('--full');
+
   console.log('🚀 Starting photo build process...\n');
   
   // Ensure output directory exists
@@ -410,11 +514,34 @@ async function build() {
     process.exit(1);
   }
   
+  const settingsHash = getOutputSettingsHash();
+  const ctx = {
+    previousCache: loadBuildCache(settingsHash, fullRebuild),
+    nextCache: { settingsHash, photos: {} },
+    expectedOutputs: new Set(),
+    processed: 0,
+    skipped: 0
+  };
+
   // Process all sections
   const sections = [];
   for (const section of content.sections) {
-    const processedSection = await processSection(section);
+    const processedSection = await processSection(section, ctx);
     sections.push(processedSection);
+  }
+
+  saveBuildCache(ctx.nextCache);
+
+  let removedCount = 0;
+  if (fs.existsSync(CONFIG.originalsDir)) {
+    console.log('\n🧹 Removing generated images of deleted/renamed originals...');
+    const protectedFolders = content.sections
+      .map(s => s.folder)
+      .filter(folder => !fs.existsSync(path.join(CONFIG.originalsDir, folder)));
+    removedCount = removeStaleOutputs(ctx.expectedOutputs, protectedFolders);
+    if (removedCount === 0) console.log('  ✓ Nothing to remove');
+  } else {
+    console.warn(`\n⚠️  ${CONFIG.originalsDir} not found - skipping cleanup of generated images`);
   }
 
   // Build About page thumbnails/data (before/after groundwork)
@@ -432,6 +559,7 @@ async function build() {
   console.log(`\n📊 Summary:`);
   console.log(`   Sections: ${sections.length}`);
   console.log(`   Photos: ${totalPhotos}`);
+  console.log(`   Processed: ${ctx.processed}, unchanged (skipped): ${ctx.skipped}, removed outputs: ${removedCount}`);
   
   // Update social preview image in index.html
   updateSocialPreviewImage(sections);

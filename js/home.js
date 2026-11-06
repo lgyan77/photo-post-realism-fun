@@ -641,6 +641,13 @@ function createLightbox(photos, currentIndex, onClose, onNavigate) {
         opacity: 0;
         pointer-events: none;
       }
+      /* Same reserved height as the caption below, so the image stays vertically centered */
+      #lightbox-counter {
+        min-height: var(--lb-meta-reserved-h, 0px);
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
       /* Mobile-specific sizing handled by device detection in layout.js */
     </style>
 
@@ -669,13 +676,13 @@ function createLightbox(photos, currentIndex, onClose, onNavigate) {
       </button>
     ` : ''}
 
-    <!-- Photo counter -->
-    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/40 text-xs tracking-widest font-light">
-      ${currentIndex + 1} / ${photos.length}
-    </div>
-
     <!-- Main content container -->
     <div class="lightbox-content relative flex flex-col items-center justify-center w-full h-full lightbox-scale-in">
+      <!-- Desktop-only section name + photo counter (text set via textContent in setLightboxCounter) -->
+      ${!isMobileOrTablet() ? `
+        <div id="lightbox-counter" class="text-white text-sm font-light w-full text-center mb-6 px-28"></div>
+      ` : ''}
+
       <!-- Film-strip carousel -->
       <div class="lightbox-carousel" id="lightbox-carousel">
         <div class="lightbox-track" id="lightbox-track">
@@ -692,9 +699,9 @@ function createLightbox(photos, currentIndex, onClose, onNavigate) {
       </div>
 
       <!-- Metadata and description -->
-      <div id="lightbox-meta" class="text-white/60 text-xs space-y-2 w-full text-center mt-6">
+      <div id="lightbox-meta" class="text-white text-xs space-y-2 w-full text-center mt-6">
         ${buildMetadataHTML(photo)}
-        ${photo.comment ? `<p class="text-white/50 italic font-light">${photo.comment}</p>` : ''}
+        ${photo.comment ? `<p class="text-white italic font-light">${photo.comment}</p>` : ''}
       </div>
     </div>
 
@@ -901,7 +908,7 @@ function createLightbox(photos, currentIndex, onClose, onNavigate) {
     const metaEl = lightbox.querySelector('#lightbox-meta');
     const p = photos[idx];
     if (!metaEl || !p) return;
-    const html = `${buildMetadataHTML(p)}${p.comment ? `<p class="text-white/50 italic font-light">${p.comment}</p>` : ''}`;
+    const html = `${buildMetadataHTML(p)}${p.comment ? `<p class="text-white italic font-light">${p.comment}</p>` : ''}`;
     metaEl.innerHTML = html;
     if (html.trim()) {
       if (reveal) requestAnimationFrame(() => metaEl.classList.remove('lb-meta-hidden'));
@@ -941,7 +948,7 @@ function createLightbox(photos, currentIndex, onClose, onNavigate) {
 
     let maxH = 0;
     for (const p of photos) {
-      const html = `${buildMetadataHTML(p)}${p.comment ? `<p class="text-white/50 italic font-light">${p.comment}</p>` : ''}`;
+      const html = `${buildMetadataHTML(p)}${p.comment ? `<p class="text-white italic font-light">${p.comment}</p>` : ''}`;
       meas.innerHTML = html;
       const h = meas.getBoundingClientRect().height;
       if (h > maxH) maxH = h;
@@ -978,8 +985,7 @@ function createLightbox(photos, currentIndex, onClose, onNavigate) {
     // Update state + UI
     state.lightbox.photoIndex = newIndex;
 
-    const counter = lightbox.querySelector('.absolute.bottom-6');
-    if (counter) counter.textContent = `${newIndex + 1} / ${photos.length}`;
+    setLightboxCounter(newIndex);
 
     const leftArrow = lightbox.querySelector('#lightbox-prev');
     const rightArrow = lightbox.querySelector('#lightbox-next');
@@ -1360,10 +1366,15 @@ function createLightbox(photos, currentIndex, onClose, onNavigate) {
 
 // Lightbox functions
 function openLightbox(sectionId, photoIndexOrId) {
+  let offset = 0;
+  for (const section of state.sections) {
+    if (section.id === sectionId) break;
+    offset += section.photos ? section.photos.length : 0;
+  }
   state.lightbox = {
     isOpen: true,
     sectionId,
-    photoIndex: Number(photoIndexOrId)
+    photoIndex: offset + Number(photoIndexOrId)
   };
   renderLightbox();
 }
@@ -1460,11 +1471,26 @@ function closeLightbox() {
   }
 }
 
-function navigateLightbox(newIndex) {
-  const currentSection = state.sections.find(s => s.id === state.lightbox.sectionId);
-  if (!currentSection || !currentSection.photos || currentSection.photos.length === 0) return;
+// The lightbox film strip runs through all sections in page order;
+// state.lightbox.photoIndex is an index into this combined list.
+function getLightboxPhotos() {
+  return state.sections.flatMap(s => s.photos || []);
+}
 
-  const photos = currentSection.photos;
+function getLightboxPosition(globalIndex) {
+  let offset = 0;
+  for (const section of state.sections) {
+    const count = section.photos ? section.photos.length : 0;
+    if (globalIndex < offset + count) return { section, index: globalIndex - offset };
+    offset += count;
+  }
+  return null;
+}
+
+function navigateLightbox(newIndex) {
+  const photos = getLightboxPhotos();
+  if (photos.length === 0) return;
+
   const n = Number(newIndex);
   const nextIndex = Number.isFinite(n) ? Math.trunc(n) : 0;
   const clampedIndex = Math.max(0, Math.min(nextIndex, photos.length - 1));
@@ -1475,20 +1501,21 @@ function navigateLightbox(newIndex) {
   else renderLightbox();
 }
 
+function setLightboxCounter(globalIndex) {
+  const counter = document.getElementById('lightbox-counter');
+  const pos = getLightboxPosition(globalIndex);
+  if (!counter || !pos) return;
+  const position = `${pos.index + 1}/${pos.section.photos.length}`;
+  counter.textContent = pos.section.title ? `${pos.section.title} - ${position}` : position;
+}
+
 // Update only the photo content without recreating the entire lightbox
 function updateLightboxContent(currentIndex) {
-  const currentSection = state.sections.find(s => s.id === state.lightbox.sectionId);
-  if (!currentSection || !currentSection.photos) return;
-  
-  const photos = currentSection.photos;
+  const photos = getLightboxPhotos();
   const photo = photos[currentIndex];
   if (!photo) return;
 
-  // Update photo counter
-  const counter = document.querySelector('#lightbox .absolute.bottom-6');
-  if (counter) {
-    counter.textContent = `${currentIndex + 1} / ${photos.length}`;
-  }
+  setLightboxCounter(currentIndex);
 
   // Update arrow visibility
   const leftArrow = document.getElementById('lightbox-prev');
@@ -1518,11 +1545,11 @@ function renderLightbox() {
 
   if (!state.lightbox.isOpen) return;
 
-  const currentSection = state.sections.find(s => s.id === state.lightbox.sectionId);
-  if (!currentSection || !currentSection.photos || currentSection.photos.length === 0) return;
+  const photos = getLightboxPhotos();
+  if (photos.length === 0) return;
 
   const lightbox = createLightbox(
-    currentSection.photos,
+    photos,
     state.lightbox.photoIndex,
     closeLightbox,
     navigateLightbox

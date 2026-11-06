@@ -58,6 +58,7 @@ See [QUICK-START.md](QUICK-START.md) for step-by-step instructions.
 - ✅ **Image dimensions** calculated
 - ✅ **Complete data file** created (`data/photos.json`)
 - ✅ **Social preview image** updated in `index.html` (uses first photo from first section)
+- ✅ **Incremental**: only new or changed photos are re-processed; generated images of deleted/renamed originals are removed. Changing image size/quality settings re-processes everything; `npm run build:full` forces it.
 
 ### What You See:
 - Beautiful responsive gallery

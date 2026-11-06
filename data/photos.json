@@ -373,6 +373,35 @@
       "photos": [
         {
           "id": "antelope-1",
+          "url": "images/web/antelope/Antelope Canyon - THE wave.jpg",
+          "mobileUrl": "images/mobile/antelope/Antelope Canyon - THE wave.jpg",
+          "thumb": "images/thumbs/antelope/Antelope Canyon - THE wave.jpg",
+          "width": 2560,
+          "height": 1872,
+          "date": "2025-10-06T15:46:29.000Z",
+          "camera": "OLYMPUS CORPORATION E-M10MarkIV",
+          "lens": "OLYMPUS M.12-40mm F2.8",
+          "focalLength": "12mm",
+          "aperture": "f/2.8",
+          "iso": "ISO 200",
+          "shutterSpeed": "1/30s"
+        },
+        {
+          "id": "antelope-2",
+          "url": "images/web/antelope/Antelope Canyon - a wave.jpg",
+          "mobileUrl": "images/mobile/antelope/Antelope Canyon - a wave.jpg",
+          "thumb": "images/thumbs/antelope/Antelope Canyon - a wave.jpg",
+          "width": 1950,
+          "height": 2560,
+          "date": "2025-10-06T15:19:57.000Z",
+          "camera": "motorola edge 20",
+          "focalLength": "7mm",
+          "aperture": "f/2.4",
+          "iso": "ISO 101",
+          "shutterSpeed": "1/120s"
+        },
+        {
+          "id": "antelope-3",
           "url": "images/web/antelope/Antelope Canyon 2 vignette.jpg",
           "mobileUrl": "images/mobile/antelope/Antelope Canyon 2 vignette.jpg",
           "thumb": "images/thumbs/antelope/Antelope Canyon 2 vignette.jpg",
@@ -387,7 +416,7 @@
           "shutterSpeed": "1/160s"
         },
         {
-          "id": "antelope-2",
+          "id": "antelope-4",
           "url": "images/web/antelope/Antelope Fish vignette.jpg",
           "mobileUrl": "images/mobile/antelope/Antelope Fish vignette.jpg",
           "thumb": "images/thumbs/antelope/Antelope Fish vignette.jpg",
@@ -402,7 +431,7 @@
           "shutterSpeed": "1/8s"
         },
         {
-          "id": "antelope-3",
+          "id": "antelope-5",
           "url": "images/web/antelope/Antelope Lion vignette.jpg",
           "mobileUrl": "images/mobile/antelope/Antelope Lion vignette.jpg",
           "thumb": "images/thumbs/antelope/Antelope Lion vignette.jpg",
@@ -419,8 +448,30 @@
       ]
     },
     {
+      "id": "monument-valley",
+      "title": "Monument Valley Utah USA",
+      "description": "This looks unreal almost without any post-processing but getting up at 4 AM required some effort.",
+      "photos": [
+        {
+          "id": "monument-valley-1",
+          "url": "images/web/monument-valley/Monument Valley pre-dawn br2.jpg",
+          "mobileUrl": "images/mobile/monument-valley/Monument Valley pre-dawn br2.jpg",
+          "thumb": "images/thumbs/monument-valley/Monument Valley pre-dawn br2.jpg",
+          "width": 2560,
+          "height": 1426,
+          "date": "2025-10-06T06:51:35.000Z",
+          "camera": "OLYMPUS CORPORATION E-M10MarkIV",
+          "lens": "OLYMPUS M.12-40mm F2.8",
+          "focalLength": "40mm",
+          "aperture": "f/10.0",
+          "iso": "ISO 200",
+          "shutterSpeed": "1/5s"
+        }
+      ]
+    },
+    {
       "id": "florence-pisa-italy",
-      "title": "Pisa, Florence, Cinque Terre, Toscana - Italy",
+      "title": "Pisa, Florence, Cinque Terre, Toscana Italy",
       "description": "A few colour-bended impressions of the Renaissance and countryside landscapes.",
       "photos": [
         {
@@ -515,6 +566,21 @@
         },
         {
           "id": "florence-pisa-italy-7",
+          "url": "images/web/florence-pisa/Toscana landscape.jpg",
+          "mobileUrl": "images/mobile/florence-pisa/Toscana landscape.jpg",
+          "thumb": "images/thumbs/florence-pisa/Toscana landscape.jpg",
+          "width": 2560,
+          "height": 1715,
+          "date": "2026-10-14T13:11:40.000Z",
+          "camera": "OLYMPUS CORPORATION E-M10MarkIV",
+          "lens": "OLYMPUS M.12-40mm F2.8",
+          "focalLength": "40mm",
+          "aperture": "f/6.3",
+          "iso": "ISO 200",
+          "shutterSpeed": "1/320s"
+        },
+        {
+          "id": "florence-pisa-italy-8",
           "url": "images/web/florence-pisa/Toscana morning.jpg",
           "mobileUrl": "images/mobile/florence-pisa/Toscana morning.jpg",
           "thumb": "images/thumbs/florence-pisa/Toscana morning.jpg",
@@ -529,7 +595,7 @@
           "shutterSpeed": "1/40s"
         },
         {
-          "id": "florence-pisa-italy-8",
+          "id": "florence-pisa-italy-9",
           "url": "images/web/florence-pisa/ponte-vecchio.jpg",
           "mobileUrl": "images/mobile/florence-pisa/ponte-vecchio.jpg",
           "thumb": "images/thumbs/florence-pisa/ponte-vecchio.jpg",

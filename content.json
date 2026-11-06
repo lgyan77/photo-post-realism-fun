@@ -39,8 +39,14 @@
       "folder": "antelope"
     },
     {
+      "id": "monument-valley",
+      "title": "Monument Valley Utah USA",
+      "description": "This looks unreal almost without any post-processing but getting up at 4 AM required some effort.",
+      "folder": "monument-valley"
+    },
+    {
       "id": "florence-pisa-italy",
-      "title": "Pisa, Florence, Cinque Terre, Toscana - Italy",
+      "title": "Pisa, Florence, Cinque Terre, Toscana Italy",
       "description": "A few colour-bended impressions of the Renaissance and countryside landscapes.",
       "folder": "florence-pisa"
     },
