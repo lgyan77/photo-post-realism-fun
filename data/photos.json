@@ -454,6 +454,21 @@
       "photos": [
         {
           "id": "monument-valley-1",
+          "url": "images/web/monument-valley/Mitten orange.jpg",
+          "mobileUrl": "images/mobile/monument-valley/Mitten orange.jpg",
+          "thumb": "images/thumbs/monument-valley/Mitten orange.jpg",
+          "width": 2560,
+          "height": 1384,
+          "date": "2025-10-06T07:36:47.000Z",
+          "camera": "OLYMPUS CORPORATION E-M10MarkIV",
+          "lens": "OLYMPUS M.12-40mm F2.8",
+          "focalLength": "35mm",
+          "aperture": "f/8.0",
+          "iso": "ISO 200",
+          "shutterSpeed": "1/4000s"
+        },
+        {
+          "id": "monument-valley-2",
           "url": "images/web/monument-valley/Monument Valley pre-dawn br2.jpg",
           "mobileUrl": "images/mobile/monument-valley/Monument Valley pre-dawn br2.jpg",
           "thumb": "images/thumbs/monument-valley/Monument Valley pre-dawn br2.jpg",
@@ -466,6 +481,80 @@
           "aperture": "f/10.0",
           "iso": "ISO 200",
           "shutterSpeed": "1/5s"
+        }
+      ]
+    },
+    {
+      "id": "death-valley",
+      "title": "Death Valley California USA",
+      "description": "Perhaps it's dead but far from flat. No Badwater Basin photos because it was unimpressive compared to Dead Sea in Israel.",
+      "photos": [
+        {
+          "id": "death-valley-1",
+          "url": "images/web/death-valley/Death Valley Mesquite Flat Sand Dunes mid3.jpg",
+          "mobileUrl": "images/mobile/death-valley/Death Valley Mesquite Flat Sand Dunes mid3.jpg",
+          "thumb": "images/thumbs/death-valley/Death Valley Mesquite Flat Sand Dunes mid3.jpg",
+          "width": 1950,
+          "height": 1259,
+          "date": "2025-10-11T17:44:43.000Z",
+          "camera": "OLYMPUS CORPORATION E-M10MarkIV",
+          "lens": "OLYMPUS M.12-40mm F2.8",
+          "focalLength": "40mm",
+          "aperture": "f/7.1",
+          "iso": "ISO 200",
+          "shutterSpeed": "1/200s"
+        },
+        {
+          "id": "death-valley-2",
+          "url": "images/web/death-valley/Zabriski Point pale cut contrast.jpg",
+          "mobileUrl": "images/mobile/death-valley/Zabriski Point pale cut contrast.jpg",
+          "thumb": "images/thumbs/death-valley/Zabriski Point pale cut contrast.jpg",
+          "width": 2560,
+          "height": 1643,
+          "date": "2025-10-11T07:10:28.000Z",
+          "camera": "OLYMPUS CORPORATION E-M10MarkIV",
+          "lens": "OLYMPUS M.12-40mm F2.8",
+          "focalLength": "26mm",
+          "aperture": "f/14.0",
+          "iso": "ISO 200",
+          "shutterSpeed": "1/30s"
+        }
+      ]
+    },
+    {
+      "id": "valley-of-fire",
+      "title": "Valley of Fire Nevada USA",
+      "description": "Natural geometry on rocks is interesting but still asking for some crazy colours.",
+      "photos": [
+        {
+          "id": "valley-of-fire-1",
+          "url": "images/web/valley-of-fire/Valley of Fire geometry abstract.jpg",
+          "mobileUrl": "images/mobile/valley-of-fire/Valley of Fire geometry abstract.jpg",
+          "thumb": "images/thumbs/valley-of-fire/Valley of Fire geometry abstract.jpg",
+          "width": 2560,
+          "height": 1815,
+          "date": "2025-10-12T07:50:07.000Z",
+          "camera": "OLYMPUS CORPORATION E-M10MarkIV",
+          "lens": "OLYMPUS M.12-40mm F2.8",
+          "focalLength": "28mm",
+          "aperture": "f/8.0",
+          "iso": "ISO 200",
+          "shutterSpeed": "1/80s"
+        },
+        {
+          "id": "valley-of-fire-2",
+          "url": "images/web/valley-of-fire/Valley of Fire trail.jpg",
+          "mobileUrl": "images/mobile/valley-of-fire/Valley of Fire trail.jpg",
+          "thumb": "images/thumbs/valley-of-fire/Valley of Fire trail.jpg",
+          "width": 2560,
+          "height": 1826,
+          "date": "2025-10-12T07:54:38.000Z",
+          "camera": "OLYMPUS CORPORATION E-M10MarkIV",
+          "lens": "OLYMPUS M.12-40mm F2.8",
+          "focalLength": "12mm",
+          "aperture": "f/8.0",
+          "iso": "ISO 200",
+          "shutterSpeed": "1/100s"
         }
       ]
     },

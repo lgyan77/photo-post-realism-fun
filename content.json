@@ -45,6 +45,18 @@
       "folder": "monument-valley"
     },
     {
+      "id": "death-valley",
+      "title": "Death Valley California USA",
+      "description": "Perhaps it's dead but far from flat. No Badwater Basin photos because it was unimpressive compared to Dead Sea in Israel.",
+      "folder": "death-valley"
+    },
+    {
+      "id": "valley-of-fire",
+      "title": "Valley of Fire Nevada USA",
+      "description": "Natural geometry on rocks is interesting but still asking for some crazy colours.",
+      "folder": "valley-of-fire"
+    },
+    {
       "id": "florence-pisa-italy",
       "title": "Pisa, Florence, Cinque Terre, Toscana Italy",
       "description": "A few colour-bended impressions of the Renaissance and countryside landscapes.",
