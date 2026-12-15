@@ -182,6 +182,21 @@
         },
         {
           "id": "bryce-canyon-uta-usa-2",
+          "url": "images/web/bryce-canyon/Bryce Canyon and another tree.jpg",
+          "mobileUrl": "images/mobile/bryce-canyon/Bryce Canyon and another tree.jpg",
+          "thumb": "images/thumbs/bryce-canyon/Bryce Canyon and another tree.jpg",
+          "width": 2560,
+          "height": 1888,
+          "date": "2025-09-28T16:01:40.000Z",
+          "camera": "OLYMPUS CORPORATION E-M10MarkIV",
+          "lens": "OLYMPUS M.12-40mm F2.8",
+          "focalLength": "32mm",
+          "aperture": "f/8.0",
+          "iso": "ISO 200",
+          "shutterSpeed": "1/400s"
+        },
+        {
+          "id": "bryce-canyon-uta-usa-3",
           "url": "images/web/bryce-canyon/OMD0398-3.jpg",
           "mobileUrl": "images/mobile/bryce-canyon/OMD0398-3.jpg",
           "thumb": "images/thumbs/bryce-canyon/OMD0398-3.jpg",
@@ -193,7 +208,7 @@
           "shutterSpeed": "1/50s"
         },
         {
-          "id": "bryce-canyon-uta-usa-3",
+          "id": "bryce-canyon-uta-usa-4",
           "url": "images/web/bryce-canyon/OMD09391-3.jpg",
           "mobileUrl": "images/mobile/bryce-canyon/OMD09391-3.jpg",
           "thumb": "images/thumbs/bryce-canyon/OMD09391-3.jpg",
@@ -205,7 +220,7 @@
           "shutterSpeed": "1/30s"
         },
         {
-          "id": "bryce-canyon-uta-usa-4",
+          "id": "bryce-canyon-uta-usa-5",
           "url": "images/web/bryce-canyon/P-Bryce-landscape-wide.jpg",
           "mobileUrl": "images/mobile/bryce-canyon/P-Bryce-landscape-wide.jpg",
           "thumb": "images/thumbs/bryce-canyon/P-Bryce-landscape-wide.jpg",
@@ -685,6 +700,21 @@
         },
         {
           "id": "florence-pisa-italy-9",
+          "url": "images/web/florence-pisa/Vecchio bridge day.jpg",
+          "mobileUrl": "images/mobile/florence-pisa/Vecchio bridge day.jpg",
+          "thumb": "images/thumbs/florence-pisa/Vecchio bridge day.jpg",
+          "width": 2560,
+          "height": 1920,
+          "date": "2026-05-30T16:14:18.000Z",
+          "camera": "OLYMPUS CORPORATION E-M10MarkIV",
+          "lens": "OLYMPUS M.12-40mm F2.8",
+          "focalLength": "35mm",
+          "aperture": "f/13.0",
+          "iso": "ISO 200",
+          "shutterSpeed": "1/125s"
+        },
+        {
+          "id": "florence-pisa-italy-10",
           "url": "images/web/florence-pisa/ponte-vecchio.jpg",
           "mobileUrl": "images/mobile/florence-pisa/ponte-vecchio.jpg",
           "thumb": "images/thumbs/florence-pisa/ponte-vecchio.jpg",
